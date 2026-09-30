@@ -1,0 +1,10 @@
+export * from './MatchingEngine.js';
+export * from './GapAnalyzer.js';
+export * from './EligibilityPolicy.js';
+export { buildUserSearchWhere } from './ManualSearch.js';
+export * from './strategies/ScoringStrategy.js';
+export * from './strategies/SkillMatchStrategy.js';
+export * from './strategies/InterestAlignmentStrategy.js';
+export * from './strategies/AvailabilityStrategy.js';
+export * from './strategies/ExperienceStrategy.js';
+export * from './strategies/TeamBalanceStrategy.js';

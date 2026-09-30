@@ -1,0 +1,271 @@
+// ProjectMate — PostgreSQL schema (Prisma)
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SystemRole {
+  USER
+  ADMIN
+}
+
+enum SkillCategory {
+  FRONTEND
+  BACKEND
+  MOBILE
+  AI_ML
+  DATA_DB
+  UI_UX
+  DEVOPS
+  SECURITY
+  EMBEDDED_IOT
+  PRODUCT
+  PRESENTATION
+}
+
+enum ProjectStatus {
+  OPEN      // recruiting
+  CLOSED    // team complete / no longer recruiting
+  ARCHIVED  // hidden from search, kept for history
+}
+
+enum RequestStatus {
+  PENDING    // leader sent, candidate has not responded
+  ACCEPTED   // candidate accepted -> chat room is open
+  DECLINED
+  CANCELLED  // leader withdrew before/after accept, without finalizing
+  FINALIZED  // both agreed -> candidate is a TeamMember
+}
+
+enum RoomStatus {
+  OPEN
+  CLOSED // read-only history
+}
+
+enum ProjectEventType {
+  PROJECT_CREATED
+  REQUIREMENTS_UPDATED
+  REQUEST_SENT
+  REQUEST_ACCEPTED
+  REQUEST_DECLINED
+  REQUEST_CANCELLED
+  MEMBER_JOINED
+  PROJECT_CLOSED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  name         String
+  systemRole   SystemRole @default(USER)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  profile          Profile?
+  skills           UserSkill[]
+  interests        UserInterest[]
+  ledProjects      Project[]           @relation("ProjectLeader")
+  memberships      TeamMember[]
+  sentRequests     ConnectionRequest[] @relation("RequestSender")
+  receivedRequests ConnectionRequest[] @relation("RequestReceiver")
+  messages         Message[]
+  refreshTokens    RefreshToken[]
+}
+
+model Profile {
+  id               String  @id @default(cuid())
+  userId           String  @unique
+  headline         String? @db.VarChar(120)
+  bio              String? @db.VarChar(1000)
+  university       String? @db.VarChar(120)
+  preferredRole    String? @db.VarChar(60)
+  experienceLevel  Int     @default(1)   // 1 (beginner) .. 5 (expert)
+  weeklyHours      Int     @default(10)  // hours/week
+  availabilityMask Int     @default(0)   // 21-bit: day*3 + block
+  openToInvites    Boolean @default(true)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([openToInvites, experienceLevel])
+}
+
+model Skill {
+  id       String        @id @default(cuid())
+  name     String        @unique
+  category SkillCategory
+
+  userSkills UserSkill[]
+  requiredIn ProjectRequiredSkill[]
+
+  @@index([category])
+}
+
+model UserSkill {
+  userId      String
+  skillId     String
+  proficiency Int // 1..5
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skill Skill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([userId, skillId])
+  @@index([skillId, proficiency])
+}
+
+model Interest {
+  id   String @id @default(cuid())
+  name String @unique
+
+  users    UserInterest[]
+  projects ProjectDomain[]
+}
+
+model UserInterest {
+  userId     String
+  interestId String
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  interest Interest @relation(fields: [interestId], references: [id], onDelete: Cascade)
+
+  @@id([userId, interestId])
+  @@index([interestId])
+}
+
+model Project {
+  id               String        @id @default(cuid())
+  leaderId         String
+  title            String        @db.VarChar(120)
+  description      String        @db.VarChar(4000)
+  eventName        String?       @db.VarChar(120) // e.g. the hackathon
+  status           ProjectStatus @default(OPEN)
+  maxTeamSize      Int           @default(4)
+  requiredHours    Int           @default(10)
+  targetExperience Int? // 1..5, optional
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  leader         User                   @relation("ProjectLeader", fields: [leaderId], references: [id], onDelete: Restrict)
+  requiredSkills ProjectRequiredSkill[]
+  domains        ProjectDomain[]
+  members        TeamMember[]
+  requests       ConnectionRequest[]
+  events         ProjectEvent[]
+
+  @@index([leaderId])
+  @@index([status, createdAt])
+}
+
+model ProjectRequiredSkill {
+  projectId      String
+  skillId        String
+  minProficiency Int    @default(3) // 1..5
+  weight         Float  @default(1) // >0, relative importance
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  skill   Skill   @relation(fields: [skillId], references: [id], onDelete: Restrict)
+
+  @@id([projectId, skillId])
+}
+
+model ProjectDomain {
+  projectId  String
+  interestId String
+
+  project  Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  interest Interest @relation(fields: [interestId], references: [id], onDelete: Restrict)
+
+  @@id([projectId, interestId])
+}
+
+model TeamMember {
+  id        String   @id @default(cuid())
+  projectId String
+  userId    String
+  role      String   @db.VarChar(60) // role on this team
+  isLeader  Boolean  @default(false)
+  joinedAt  DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([projectId, userId])
+  @@index([userId])
+}
+
+model ConnectionRequest {
+  id         String        @id @default(cuid())
+  projectId  String
+  senderId   String // always the project leader
+  receiverId String
+  status     RequestStatus @default(PENDING)
+  message    String?       @db.VarChar(500)
+  matchScore Float? // snapshot of score at send time (for history/analytics)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  project  Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sender   User      @relation("RequestSender", fields: [senderId], references: [id], onDelete: Restrict)
+  receiver User      @relation("RequestReceiver", fields: [receiverId], references: [id], onDelete: Restrict)
+  chatRoom ChatRoom?
+
+  @@unique([projectId, receiverId])
+  @@index([receiverId, status])
+  @@index([senderId, status])
+}
+
+model ChatRoom {
+  id              String     @id @default(cuid())
+  requestId       String     @unique
+  status          RoomStatus @default(OPEN)
+  leaderAgreed    Boolean    @default(false)
+  candidateAgreed Boolean    @default(false)
+  createdAt       DateTime   @default(now())
+  closedAt        DateTime?
+
+  request  ConnectionRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  messages Message[]
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  roomId    String
+  senderId  String
+  body      String   @db.VarChar(2000)
+  createdAt DateTime @default(now())
+
+  room   ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  sender User     @relation(fields: [senderId], references: [id], onDelete: Restrict)
+
+  @@index([roomId, createdAt])
+}
+
+model ProjectEvent {
+  id        String           @id @default(cuid())
+  projectId String
+  type      ProjectEventType
+  actorId   String?
+  payload   Json?
+  createdAt DateTime         @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}

@@ -1,0 +1,40 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: projectmate
+          POSTGRES_PASSWORD: projectmate
+          POSTGRES_DB: projectmate_test
+        ports:
+          - "5432:5432"
+        options: >-
+          --health-cmd "pg_isready -U projectmate"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://projectmate:projectmate@localhost:5432/projectmate_test?schema=public
+      TEST_DATABASE_URL: postgresql://projectmate:projectmate@localhost:5432/projectmate_test?schema=public
+      JWT_ACCESS_SECRET: ci-only-access-secret-at-least-32-chars-long
+      JWT_REFRESH_SECRET: ci-only-refresh-secret-at-least-32-chars-long
+      CLIENT_ORIGIN: http://localhost:5173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:unit -w server -- --coverage
+      - run: npm run test -w client
+      - run: npx prisma migrate deploy
+        working-directory: server
+      - run: npm run test:integration -w server
+      - run: npm run build -w client
