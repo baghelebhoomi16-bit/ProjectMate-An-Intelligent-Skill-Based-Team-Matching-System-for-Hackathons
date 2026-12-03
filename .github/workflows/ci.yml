@@ -36,5 +36,7 @@ jobs:
       - run: npm run test -w client
       - run: npx prisma migrate deploy
         working-directory: server
+      - run: npx prisma generate
+        working-directory: server
       - run: npm run test:integration -w server
       - run: npm run build -w client
