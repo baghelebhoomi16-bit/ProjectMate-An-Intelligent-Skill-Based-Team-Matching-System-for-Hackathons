@@ -5,7 +5,6 @@ import {
   DAY_NAMES,
   BLOCK_NAMES,
   maskToSlots,
-  slotsToMask,
 } from '../../utils/availability.js';
 import { cn } from '../../utils/formatters.js';
 
@@ -31,13 +30,13 @@ export function AvailabilityGrid({ mask = 0, onChange, disabled = false }) {
   };
 
   return (
-    <div className="w-full select-none overflow-x-auto">
-      <table className="w-full border-collapse text-center">
+    <div className="w-full select-none overflow-x-auto pb-2">
+      <table className="w-full min-w-[480px] border-collapse text-center">
         <thead>
           <tr>
-            <th className="p-2 text-xs font-semibold text-slate-400 text-left">Time Block</th>
+            <th className="p-2 text-xs font-semibold text-zinc-400 text-left">Time Block</th>
             {DAY_NAMES.map((d) => (
-              <th key={d} className="p-2 text-xs font-semibold text-slate-300">
+              <th key={d} className="p-2 text-xs font-semibold text-zinc-300">
                 {d}
               </th>
             ))}
@@ -45,8 +44,8 @@ export function AvailabilityGrid({ mask = 0, onChange, disabled = false }) {
         </thead>
         <tbody>
           {BLOCK_NAMES.map((blockName, blockIdx) => (
-            <tr key={blockName} className="border-t border-slate-800/60">
-              <td className="p-2 text-xs font-medium text-slate-400 text-left whitespace-nowrap">
+            <tr key={blockName} className="border-t border-zinc-800/80">
+              <td className="p-2 text-xs font-medium text-zinc-400 text-left whitespace-nowrap">
                 {blockName}
               </td>
               {Array.from({ length: DAYS }).map((_, dayIdx) => {
@@ -61,10 +60,10 @@ export function AvailabilityGrid({ mask = 0, onChange, disabled = false }) {
                       onClick={() => toggleSlot(dayIdx, blockIdx)}
                       onKeyDown={(e) => handleKeyDown(e, dayIdx, blockIdx)}
                       className={cn(
-                        'h-9 w-full min-w-[36px] rounded-md border text-xs font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1 focus:ring-offset-slate-900',
+                        'h-9 w-full min-w-[36px] rounded-lg border text-xs font-bold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-1 focus:ring-offset-[#121316]',
                         selected
-                          ? 'border-indigo-500/80 bg-indigo-600 text-white shadow-sm shadow-indigo-500/30'
-                          : 'border-slate-800 bg-slate-900/60 text-slate-500 hover:border-slate-700 hover:text-slate-300',
+                          ? 'border-emerald-500 bg-emerald-600 text-white shadow-sm shadow-emerald-500/30'
+                          : 'border-zinc-800 bg-[#121316] text-zinc-500 hover:border-zinc-700 hover:text-zinc-300',
                         disabled && 'opacity-50 cursor-not-allowed',
                       )}
                       title={`${DAY_NAMES[dayIdx]} ${blockName}: ${selected ? 'Available' : 'Unavailable'}`}
@@ -78,9 +77,9 @@ export function AvailabilityGrid({ mask = 0, onChange, disabled = false }) {
           ))}
         </tbody>
       </table>
-      <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
-        <span>Click or press Space/Enter to toggle available time blocks.</span>
-        <span>{activeSlots.length} / 21 blocks marked</span>
+      <div className="mt-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-zinc-400 gap-1">
+        <span>Click or press Space/Enter to toggle available weekly time blocks.</span>
+        <span className="font-semibold text-emerald-400">{activeSlots.length} / 21 blocks active</span>
       </div>
     </div>
   );

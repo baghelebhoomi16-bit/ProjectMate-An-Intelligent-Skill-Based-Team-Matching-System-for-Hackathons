@@ -20,9 +20,9 @@ export function Slider({ value = [1], min = 1, max = 5, step = 1, onValueChange,
         step={step}
         value={currentVal}
         onChange={handleChange}
-        className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500 focus:outline-none"
+        className="w-full h-2 bg-[#2A2D2B] rounded-lg appearance-none cursor-pointer accent-[#B91C1C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]"
         style={{
-          background: `linear-gradient(to right, #6366f1 ${percentage}%, #1e293b ${percentage}%)`,
+          background: `linear-gradient(to right, #B91C1C ${percentage}%, #2A2D2B ${percentage}%)`,
         }}
       />
     </div>

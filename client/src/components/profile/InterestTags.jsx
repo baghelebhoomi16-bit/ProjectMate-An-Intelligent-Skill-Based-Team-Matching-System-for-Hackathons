@@ -24,8 +24,8 @@ export function InterestTags({ availableInterests = [], selectedIds = [], onChan
               className={cn(
                 'rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-150 border',
                 isSelected
-                  ? 'border-indigo-500/80 bg-indigo-600/20 text-indigo-300 shadow-sm shadow-indigo-500/20'
-                  : 'border-slate-800 bg-slate-900/60 text-slate-400 hover:border-slate-700 hover:text-slate-200',
+                  ? 'border-rose-500/80 bg-rose-950/40 text-rose-300 shadow-sm shadow-rose-950/40'
+                  : 'border-zinc-800 bg-[#121316] text-zinc-400 hover:border-zinc-700 hover:text-zinc-200',
               )}
             >
               {isSelected ? '✓ ' : '+ '}
@@ -34,7 +34,7 @@ export function InterestTags({ availableInterests = [], selectedIds = [], onChan
           );
         })}
       </div>
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-zinc-500">
         Selected: {selectedIds.length} / {max} interests
       </p>
     </div>

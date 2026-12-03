@@ -3,21 +3,18 @@ import { cva } from 'class-variance-authority';
 import { cn } from '../../utils/formatters.js';
 
 const badgeVariants = cva(
-  'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
+  'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] focus-visible:ring-offset-2 font-body',
   {
     variants: {
       variant: {
-        default:
-          'border-transparent bg-indigo-600/20 text-indigo-300 border-indigo-500/30',
-        secondary:
-          'border-transparent bg-slate-800 text-slate-300 border-slate-700',
-        destructive:
-          'border-transparent bg-rose-600/20 text-rose-300 border-rose-500/30',
-        outline: 'text-slate-300 border-slate-700',
-        success:
-          'border-transparent bg-emerald-600/20 text-emerald-300 border-emerald-500/30',
-        warning:
-          'border-transparent bg-amber-600/20 text-amber-300 border-amber-500/30',
+        default: 'bg-[#2B0707]/60 text-[#FCA5A5] border-[#B91C1C]',
+        crimson: 'bg-[#2B0707]/60 text-[#FCA5A5] border-[#B91C1C]',
+        secondary: 'bg-[#1A1D1B] text-[#CCC8BE] border-[#3D3F3D]',
+        destructive: 'bg-[#450A0A]/60 text-[#FCA5A5] border-[#DC2626]',
+        outline: 'text-[#CCC8BE] border-[#5C5A54] bg-transparent',
+        success: 'bg-[#082313]/70 text-[#86EFAC] border-[#166534]',
+        forest: 'bg-[#082313]/70 text-[#86EFAC] border-[#166534]',
+        warning: 'bg-[#291704]/60 text-[#FCD34D] border-[#B45309]',
       },
     },
     defaultVariants: {

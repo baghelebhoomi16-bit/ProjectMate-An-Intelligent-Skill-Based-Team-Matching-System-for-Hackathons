@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
 import { Button } from '../ui/button.js';
@@ -8,79 +9,147 @@ import {
   Clock,
   User,
   LogOut,
-  Sparkles,
-  MessageSquare,
+  Menu,
+  X,
+  Home,
 } from 'lucide-react';
 
 export function Navbar() {
   const { user, logout } = useAuth();
   const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
 
   const navLinks = [
-    { to: '/', label: 'Dashboard', icon: LayoutDashboard },
-    { to: '/search', label: 'Candidate Search', icon: Search },
+    { to: '/home', label: 'Home', icon: Home },
+    { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, alsoActive: '/' },
+    { to: '/search', label: 'Search', icon: Search },
     { to: '/inbox', label: 'Inbox', icon: Inbox },
     { to: '/history', label: 'History', icon: Clock },
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 w-full border-b border-[#2A2D2B] bg-[#121413]/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8">
         {/* Brand */}
-        <Link to="/" className="flex items-center gap-2.5 transition-transform hover:scale-105">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 shadow-md shadow-indigo-500/30">
-            <Sparkles className="h-5 w-5 text-white" />
-          </div>
-          <div>
-            <span className="text-lg font-extrabold tracking-tight text-white">ProjectMate</span>
-            <span className="hidden sm:inline-block ml-1.5 rounded bg-indigo-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-400 border border-indigo-500/20">
+        <Link
+          to="/dashboard"
+          className="flex items-center gap-2.5 rounded-md p-1 transition-opacity hover:opacity-90"
+          aria-label="ProjectMate Dashboard"
+        >
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="4" stroke="#B91C1C" strokeWidth="2" />
+            <line x1="12" y1="2" x2="12" y2="30" stroke="#3D3F3D" strokeWidth="1.5" />
+            <line x1="2" y1="12" x2="30" y2="12" stroke="#3D3F3D" strokeWidth="1.5" />
+            <rect x="15" y="15" width="11" height="11" rx="1.5" stroke="#166534" strokeWidth="2" fill="#082313" />
+            <circle cx="7" cy="7" r="2.2" fill="#DC2626" />
+          </svg>
+          <div className="flex items-baseline gap-2">
+            <span className="font-heading text-xl font-bold tracking-tight text-[#F5F3EE]">ProjectMate</span>
+            <span className="hidden sm:inline-block rounded-full border border-[#166534] bg-[#082313]/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#86EFAC]">
               v1.0
             </span>
           </div>
         </Link>
 
-        {/* Nav Links */}
-        <nav className="hidden md:flex items-center gap-1">
-          {navLinks.map(({ to, label, icon: Icon }) => {
-            const isActive = location.pathname === to;
+        {/* Desktop Nav Links */}
+        <nav className="hidden md:flex items-center gap-1.5" aria-label="Main Navigation">
+          {navLinks.map(({ to, label, icon: Icon, alsoActive }) => {
+            const isActive = location.pathname === to || (alsoActive && location.pathname === alsoActive);
             return (
               <Link
                 key={to}
                 to={to}
-                className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all ${
+                className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors border ${
                   isActive
-                    ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20'
-                    : 'text-slate-400 hover:text-white hover:bg-slate-900/60'
+                    ? 'border-[#DC2626] bg-[#2B0707]/50 text-[#FCA5A5]'
+                    : 'border-transparent text-[#A6A298] hover:text-[#F5F3EE] hover:bg-[#1A1D1B] hover:border-[#3D3F3D]'
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className={`h-4 w-4 ${isActive ? 'text-[#F87171]' : 'text-[#7D7A72]'}`} />
                 <span>{label}</span>
               </Link>
             );
           })}
         </nav>
 
-        {/* User Actions */}
-        <div className="flex items-center gap-3">
+        {/* User Actions & Mobile Hamburger */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
           <Link
             to="/profile"
-            className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs text-slate-300 hover:border-slate-700 hover:text-white transition-colors"
+            className="hidden sm:flex items-center gap-2 rounded-md border border-[#16A34A] bg-[#082313]/40 px-3 py-1.5 text-xs font-semibold text-[#4ADE80] hover:border-[#86EFAC] hover:text-[#86EFAC] transition-colors min-h-[36px]"
           >
-            <User className="h-3.5 w-3.5 text-indigo-400" />
-            <span className="font-medium max-w-[120px] truncate">{user?.name || 'My Profile'}</span>
+            <User className="h-3.5 w-3.5" />
+            <span className="max-w-[130px] truncate">{user?.name || 'My Profile'}</span>
           </Link>
 
           <Button
-            variant="ghost"
+            variant="crimson"
             size="sm"
             onClick={logout}
-            className="text-slate-400 hover:text-rose-400"
+            className="hidden sm:inline-flex px-2.5"
             title="Log out"
+            aria-label="Log out of account"
           >
             <LogOut className="h-4 w-4" />
           </Button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="md:hidden flex h-10 w-10 items-center justify-center rounded-md border border-[#A6A298] text-[#E7E4DC] bg-[#1A1D1B] hover:border-[#DC2626] hover:text-[#F87171] transition-colors"
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Dropdown Navigation Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden border-b border-[#2A2D2B] bg-[#141615] px-4 py-4 space-y-2 animate-editorial-rise">
+          <nav className="flex flex-col space-y-1.5" aria-label="Mobile Navigation">
+            {navLinks.map(({ to, label, icon: Icon, alsoActive }) => {
+              const isActive = location.pathname === to || (alsoActive && location.pathname === alsoActive);
+              return (
+                <Link
+                  key={to}
+                  to={to}
+                  className={`flex items-center gap-3 rounded-md px-4 py-3 text-sm font-medium transition-colors min-h-[44px] border ${
+                    isActive
+                      ? 'border-[#DC2626] bg-[#2B0707]/50 text-[#FCA5A5]'
+                      : 'border-[#2A2D2B] text-[#CCC8BE] hover:bg-[#1A1D1B] hover:text-[#F5F3EE]'
+                  }`}
+                >
+                  <Icon className={`h-4 w-4 ${isActive ? 'text-[#F87171]' : 'text-[#7D7A72]'}`} />
+                  <span>{label}</span>
+                </Link>
+              );
+            })}
+
+            <Link
+              to="/profile"
+              className="flex items-center gap-3 rounded-md px-4 py-3 text-sm font-semibold text-[#4ADE80] border border-[#166534] bg-[#082313]/40 min-h-[44px]"
+            >
+              <User className="h-4 w-4" />
+              <span>{user?.name ? `${user.name} (Profile)` : 'My Profile'}</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={logout}
+              className="flex w-full items-center gap-3 rounded-md px-4 py-3 text-sm font-semibold text-[#F87171] border border-[#DC2626] bg-[#2B0707]/40 min-h-[44px] text-left transition-colors"
+            >
+              <LogOut className="h-4 w-4" />
+              <span>Log out</span>
+            </button>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

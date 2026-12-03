@@ -46,23 +46,23 @@ export function SkillPicker({ availableSkills = [], selectedSkills = [], onChang
     <div className="space-y-4">
       {/* Search Input */}
       <div className="relative">
-        <Search className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
+        <Search className="absolute left-3.5 top-3 h-4 w-4 text-zinc-500" />
         <Input
           placeholder="Search and add skills (e.g. React, Figma, Machine Learning)..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="pl-9 bg-slate-900 border-slate-800"
+          className="pl-9 bg-[#121316] border-zinc-700"
         />
 
         {/* Dropdown Results */}
         {filteredSkills.length > 0 && (
-          <div className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-xl border border-slate-700 bg-slate-900 shadow-2xl p-1">
+          <div className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-xl border border-zinc-700 bg-[#16171b] shadow-2xl p-1.5 animate-in fade-in-50 duration-150">
             {filteredSkills.map((skill) => (
               <button
                 key={skill.id}
                 type="button"
                 onClick={() => addSkill(skill)}
-                className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm text-slate-200 hover:bg-indigo-600/20 hover:text-white transition-colors"
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm text-zinc-200 hover:bg-rose-950/40 hover:text-white transition-colors"
               >
                 <span className="font-medium">{skill.name}</span>
                 <Badge variant="outline" className="text-[10px]">
@@ -77,7 +77,7 @@ export function SkillPicker({ availableSkills = [], selectedSkills = [], onChang
       {/* Selected Skills List */}
       <div className="space-y-2.5">
         {selectedSkills.length === 0 ? (
-          <p className="text-sm text-slate-500 italic py-2">
+          <p className="text-sm text-zinc-500 italic py-2">
             No skills selected yet. Add your competencies above to help the matching engine.
           </p>
         ) : (
@@ -89,7 +89,7 @@ export function SkillPicker({ availableSkills = [], selectedSkills = [], onChang
             return (
               <div
                 key={item.skillId}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-[#141518] p-3 sm:p-4"
               >
                 <div className="flex items-center gap-2 min-w-[160px]">
                   <span className="font-semibold text-sm text-white">{name}</span>
@@ -100,9 +100,9 @@ export function SkillPicker({ availableSkills = [], selectedSkills = [], onChang
 
                 <div className="flex flex-1 items-center gap-4">
                   <div className="flex-1">
-                    <div className="flex justify-between text-xs text-slate-400 mb-1">
+                    <div className="flex justify-between text-xs text-zinc-400 mb-1">
                       <span>Proficiency</span>
-                      <span className="font-bold text-indigo-400">Level {item.proficiency} / 5</span>
+                      <span className="font-bold text-rose-400">Level {item.proficiency} / 5</span>
                     </div>
                     <Slider
                       min={1}
@@ -118,7 +118,8 @@ export function SkillPicker({ availableSkills = [], selectedSkills = [], onChang
                     variant="ghost"
                     size="sm"
                     onClick={() => removeSkill(item.skillId)}
-                    className="text-slate-400 hover:text-rose-400 p-1"
+                    className="border border-zinc-800 text-zinc-400 hover:border-red-500 hover:text-red-400 p-1.5 h-8 w-8 shrink-0"
+                    title="Remove skill"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>

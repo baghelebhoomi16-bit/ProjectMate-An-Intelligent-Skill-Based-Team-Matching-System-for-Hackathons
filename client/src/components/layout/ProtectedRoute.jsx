@@ -7,10 +7,10 @@ export function ProtectedRoute() {
 
   if (status === 'loading') {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-slate-950">
+      <div className="flex h-screen w-full items-center justify-center bg-[#121413]">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-500 border-t-transparent" />
-          <p className="text-sm font-medium text-slate-400">Loading ProjectMate...</p>
+          <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#DC2626] border-t-transparent" />
+          <p className="text-sm font-medium text-[#A6A298] font-body">Loading ProjectMate...</p>
         </div>
       </div>
     );

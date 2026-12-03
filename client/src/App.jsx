@@ -3,7 +3,7 @@ import { RouterProvider } from 'react-router-dom';
 import { router } from './router.jsx';
 import { useAuthStore } from './store/authStore.js';
 import { authService } from './services/authService.js';
-import { Loader2, Sparkles } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 
 export function App() {
   const status = useAuthStore((s) => s.status);
@@ -20,7 +20,7 @@ export function App() {
         } else if (mounted) {
           logout();
         }
-      } catch (err) {
+      } catch {
         if (mounted) logout();
       }
     }
@@ -33,15 +33,12 @@ export function App() {
 
   if (status === 'loading') {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 text-white">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#121413] text-[#F5F3EE]">
         <div className="flex flex-col items-center gap-4">
-          <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-600 shadow-xl shadow-indigo-600/30">
-            <Sparkles className="h-7 w-7 text-white animate-pulse" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#B91C1C] bg-[#1A1D1B]">
+            <Loader2 className="h-6 w-6 animate-spin text-[#F87171]" />
           </div>
-          <div className="flex items-center gap-2 text-slate-400 text-sm font-medium">
-            <Loader2 className="h-4 w-4 animate-spin text-indigo-500" />
-            <span>Initializing ProjectMate session...</span>
-          </div>
+          <p className="text-sm font-medium text-[#A6A298] font-body">Initializing ProjectMate session...</p>
         </div>
       </div>
     );

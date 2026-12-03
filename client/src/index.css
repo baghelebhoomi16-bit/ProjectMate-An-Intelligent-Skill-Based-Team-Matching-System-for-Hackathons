@@ -1,80 +1,138 @@
+@import url('https://fonts.cdnfonts.com/css/recoleta');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Recoleta';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: local('Recoleta'), local('Recoleta Regular'), local('Recoleta Medium'), local('Recoleta Bold'),
+    url('https://fonts.cdnfonts.com/s/16061/Recoleta-Regular.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Berthold Akzidenz Grotesk';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: local('Berthold Akzidenz Grotesk'), local('Berthold Akzidenz-Grotesk BE'), local('Akzidenz-Grotesk'),
+    local('AkzidenzGrotesk-Regular');
+}
+
 @layer base {
   :root {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
+    --background: 150 5% 8%;
+    --foreground: 43 24% 95%;
 
-    --card: 222 47% 13%;
-    --card-foreground: 210 40% 98%;
+    --card: 140 6% 11%;
+    --card-foreground: 43 24% 95%;
 
-    --popover: 222 47% 13%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 140 6% 11%;
+    --popover-foreground: 43 24% 95%;
 
-    --primary: 243 75% 59%;
-    --primary-foreground: 210 40% 98%;
+    /* Crimson Red */
+    --primary: 0 72% 42%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 217 33% 20%;
-    --secondary-foreground: 210 40% 98%;
+    /* Forest Green */
+    --secondary: 143 64% 24%;
+    --secondary-foreground: 43 24% 95%;
 
-    --muted: 217 33% 18%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 140 5% 16%;
+    --muted-foreground: 40 7% 64%;
 
-    --accent: 217 33% 22%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 0 70% 35%;
+    --accent-foreground: 43 24% 95%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217 33% 22%;
-    --input: 217 33% 22%;
-    --ring: 243 75% 59%;
+    --border: 140 5% 19%;
+    --input: 140 5% 19%;
+    --ring: 0 72% 42%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Berthold Akzidenz Grotesk', 'Akzidenz-Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    background-color: #121413;
+    color: #F5F3EE;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading, .font-display {
+    font-family: 'Recoleta', Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  /* Prevent default browser blue focus outline */
+  *:focus-visible {
+    outline: 2px solid #DC2626;
+    outline-offset: 2px;
   }
 }
 
-body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background-color: #0b0f19;
-  color: #f1f5f9;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-code, kbd, samp, pre {
-  font-family: 'JetBrains Mono', monospace;
-}
-
-/* Custom scrollbars */
+/* Custom editorial scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: #121413;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(99, 102, 241, 0.3);
-  border-radius: 9999px;
+  background: #2A2D2B;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.6);
+  background: #B91C1C;
 }
 
-/* Glassmorphism helpers */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Subtle editorial motion */
+@keyframes editorialRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.glass-card {
-  background: rgba(30, 41, 59, 0.5);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+.animate-editorial-rise {
+  animation: editorialRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

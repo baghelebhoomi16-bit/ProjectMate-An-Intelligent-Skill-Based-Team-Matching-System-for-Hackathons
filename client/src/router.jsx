@@ -2,7 +2,9 @@ import React from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell.jsx';
 import { ProtectedRoute } from './components/layout/ProtectedRoute.jsx';
+import { useAuthStore } from './store/authStore.js';
 
+import { HomePage } from './pages/HomePage.jsx';
 import { LoginPage } from './pages/LoginPage.jsx';
 import { RegisterPage } from './pages/RegisterPage.jsx';
 import { DashboardPage } from './pages/DashboardPage.jsx';
@@ -15,7 +17,19 @@ import { ChatPage } from './pages/ChatPage.jsx';
 import { HistoryPage } from './pages/HistoryPage.jsx';
 import { NotFoundPage } from './pages/NotFoundPage.jsx';
 
+function RootEntry() {
+  const user = useAuthStore((s) => s.user);
+  if (!user) {
+    return <HomePage />;
+  }
+  return <AppShell />;
+}
+
 export const router = createBrowserRouter([
+  {
+    path: '/home',
+    element: <HomePage />,
+  },
   {
     path: '/login',
     element: <LoginPage />,
@@ -25,6 +39,16 @@ export const router = createBrowserRouter([
     element: <RegisterPage />,
   },
   {
+    path: '/',
+    element: <RootEntry />,
+    children: [
+      {
+        index: true,
+        element: <DashboardPage />,
+      },
+    ],
+  },
+  {
     element: (
       <ProtectedRoute>
         <AppShell />
@@ -32,7 +56,7 @@ export const router = createBrowserRouter([
     ),
     children: [
       {
-        path: '/',
+        path: '/dashboard',
         element: <DashboardPage />,
       },
       {

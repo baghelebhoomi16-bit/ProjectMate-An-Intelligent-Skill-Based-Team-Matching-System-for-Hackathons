@@ -6,7 +6,7 @@ import { SkillPicker } from './SkillPicker.jsx';
 import { AvailabilityGrid } from './AvailabilityGrid.jsx';
 import { InterestTags } from './InterestTags.jsx';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../ui/card.js';
-import { Save, Check, Loader2, User, Clock, Award, Calendar, Sparkles } from 'lucide-react';
+import { Save, Loader2, User, Clock, Award, Calendar, Compass } from 'lucide-react';
 import { EXPERIENCE_LEVELS } from '../../utils/constants.js';
 
 export function ProfileForm({ initialData = {}, availableSkills = [], availableInterests = [], onSave, isSaving }) {
@@ -58,7 +58,7 @@ export function ProfileForm({ initialData = {}, availableSkills = [], availableI
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
-            <User className="h-5 w-5 text-indigo-400" />
+            <User className="h-5 w-5 text-rose-400" />
             <CardTitle>Basic Information</CardTitle>
           </div>
           <CardDescription>Tell other builders who you are and what role you love playing.</CardDescription>
@@ -66,7 +66,7 @@ export function ProfileForm({ initialData = {}, availableSkills = [], availableI
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Headline</label>
+              <label className="block text-xs font-semibold text-zinc-300 mb-1">Headline</label>
               <Input
                 placeholder="e.g. Full-Stack Engineer & AI Researcher"
                 value={headline}
@@ -75,7 +75,7 @@ export function ProfileForm({ initialData = {}, availableSkills = [], availableI
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Preferred Role</label>
+              <label className="block text-xs font-semibold text-zinc-300 mb-1">Preferred Role</label>
               <Input
                 placeholder="e.g. Frontend Developer, UI/UX Designer"
                 value={preferredRole}
@@ -87,7 +87,7 @@ export function ProfileForm({ initialData = {}, availableSkills = [], availableI
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">University / Organization</label>
+              <label className="block text-xs font-semibold text-zinc-300 mb-1">University / Organization</label>
               <Input
                 placeholder="e.g. Stanford University, Georgia Tech"
                 value={university}
@@ -95,15 +95,15 @@ export function ProfileForm({ initialData = {}, availableSkills = [], availableI
                 maxLength={120}
               />
             </div>
-            <div className="flex items-center pt-6">
+            <div className="flex items-center pt-2 sm:pt-6">
               <label className="flex items-center gap-3 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={openToInvites}
                   onChange={(e) => setOpenToInvites(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-700 bg-slate-900 text-indigo-600 focus:ring-indigo-500"
+                  className="h-4 w-4 rounded border-zinc-700 bg-[#121316] text-rose-600 focus:ring-rose-500 accent-rose-600"
                 />
-                <span className="text-sm font-medium text-slate-200">
+                <span className="text-sm font-medium text-zinc-200">
                   Open to Team Invitations (Discoverable in recommendations)
                 </span>
               </label>
@@ -111,14 +111,14 @@ export function ProfileForm({ initialData = {}, availableSkills = [], availableI
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Bio</label>
+            <label className="block text-xs font-semibold text-zinc-300 mb-1">Bio</label>
             <textarea
               rows={3}
               placeholder="A brief bio about your past projects, passions, and hackathon goals..."
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               maxLength={1000}
-              className="w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-colors"
+              className="w-full rounded-lg border border-zinc-700 bg-[#121316] px-3.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-rose-500/80 focus:border-rose-500 transition-all font-body"
             />
           </div>
         </CardContent>
@@ -128,7 +128,7 @@ export function ProfileForm({ initialData = {}, availableSkills = [], availableI
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Clock className="h-5 w-5 text-indigo-400" />
+            <Clock className="h-5 w-5 text-rose-400" />
             <CardTitle>Experience & Commitment</CardTitle>
           </div>
           <CardDescription>
@@ -138,8 +138,8 @@ export function ProfileForm({ initialData = {}, availableSkills = [], availableI
         <CardContent className="space-y-6">
           <div>
             <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-semibold text-slate-300">Experience Level</span>
-              <span className="text-xs font-bold text-indigo-400">{expLabel}</span>
+              <span className="text-xs font-semibold text-zinc-300">Experience Level</span>
+              <span className="text-xs font-bold text-rose-400">{expLabel}</span>
             </div>
             <Slider
               min={1}
@@ -152,8 +152,8 @@ export function ProfileForm({ initialData = {}, availableSkills = [], availableI
 
           <div>
             <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-semibold text-slate-300">Weekly Hours Available</span>
-              <span className="text-xs font-bold text-indigo-400">{weeklyHours} hours/week</span>
+              <span className="text-xs font-semibold text-zinc-300">Weekly Hours Available</span>
+              <span className="text-xs font-bold text-rose-400">{weeklyHours} hours/week</span>
             </div>
             <Slider
               min={0}
@@ -170,7 +170,7 @@ export function ProfileForm({ initialData = {}, availableSkills = [], availableI
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Award className="h-5 w-5 text-indigo-400" />
+            <Award className="h-5 w-5 text-rose-400" />
             <CardTitle>Skills & Proficiencies</CardTitle>
           </div>
           <CardDescription>
@@ -190,7 +190,7 @@ export function ProfileForm({ initialData = {}, availableSkills = [], availableI
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-indigo-400" />
+            <Compass className="h-5 w-5 text-[#F87171]" />
             <CardTitle>Domain Interests</CardTitle>
           </div>
           <CardDescription>
@@ -211,7 +211,7 @@ export function ProfileForm({ initialData = {}, availableSkills = [], availableI
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Calendar className="h-5 w-5 text-indigo-400" />
+            <Calendar className="h-5 w-5 text-rose-400" />
             <CardTitle>Weekly Schedule Availability</CardTitle>
           </div>
           <CardDescription>
@@ -227,7 +227,7 @@ export function ProfileForm({ initialData = {}, availableSkills = [], availableI
       </Card>
 
       <div className="flex justify-end pt-4">
-        <Button type="submit" size="lg" disabled={isSaving} className="min-w-[160px] gap-2">
+        <Button type="submit" size="lg" variant="default" disabled={isSaving} className="min-w-[160px] gap-2 w-full sm:w-auto">
           {isSaving ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />

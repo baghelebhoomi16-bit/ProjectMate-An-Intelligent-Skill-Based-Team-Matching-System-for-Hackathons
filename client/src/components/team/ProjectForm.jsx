@@ -3,7 +3,6 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../ui
 import { Button } from '../ui/button.js';
 import { Input } from '../ui/input.js';
 import { Slider } from '../ui/slider.js';
-import { Badge } from '../ui/badge.js';
 import { InterestTags } from '../profile/InterestTags.jsx';
 import { Plus, Trash2, Rocket, Loader2 } from 'lucide-react';
 
@@ -71,7 +70,7 @@ export function ProjectForm({ availableSkills = [], availableInterests = [], onS
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-zinc-300 mb-1">
               Project Title *
             </label>
             <Input
@@ -85,7 +84,7 @@ export function ProjectForm({ availableSkills = [], availableInterests = [], onS
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-zinc-300 mb-1">
               Hackathon / Event Name
             </label>
             <Input
@@ -97,7 +96,7 @@ export function ProjectForm({ availableSkills = [], availableInterests = [], onS
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-zinc-300 mb-1">
               Detailed Description *
             </label>
             <textarea
@@ -108,7 +107,7 @@ export function ProjectForm({ availableSkills = [], availableInterests = [], onS
               required
               minLength={10}
               maxLength={4000}
-              className="w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-lg border border-zinc-700 bg-[#121316] px-3.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-rose-500/80 focus:border-rose-500 font-body transition-all"
             />
           </div>
         </CardContent>
@@ -125,9 +124,9 @@ export function ProjectForm({ availableSkills = [], availableInterests = [], onS
         <CardContent className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
-              <div className="flex justify-between text-xs text-slate-300 mb-2">
+              <div className="flex justify-between text-xs text-zinc-300 mb-2">
                 <span className="font-semibold">Max Team Size</span>
-                <span className="text-indigo-400 font-bold">{maxTeamSize} members</span>
+                <span className="text-rose-400 font-bold">{maxTeamSize} members</span>
               </div>
               <Slider
                 min={2}
@@ -139,9 +138,9 @@ export function ProjectForm({ availableSkills = [], availableInterests = [], onS
             </div>
 
             <div>
-              <div className="flex justify-between text-xs text-slate-300 mb-2">
+              <div className="flex justify-between text-xs text-zinc-300 mb-2">
                 <span className="font-semibold">Weekly Commitment</span>
-                <span className="text-indigo-400 font-bold">{requiredHours} hrs/wk</span>
+                <span className="text-rose-400 font-bold">{requiredHours} hrs/wk</span>
               </div>
               <Slider
                 min={5}
@@ -153,9 +152,9 @@ export function ProjectForm({ availableSkills = [], availableInterests = [], onS
             </div>
 
             <div>
-              <div className="flex justify-between text-xs text-slate-300 mb-2">
+              <div className="flex justify-between text-xs text-zinc-300 mb-2">
                 <span className="font-semibold">Target Experience Level</span>
-                <span className="text-indigo-400 font-bold">Level {targetExperience} / 5</span>
+                <span className="text-rose-400 font-bold">Level {targetExperience} / 5</span>
               </div>
               <Slider
                 min={1}
@@ -194,15 +193,15 @@ export function ProjectForm({ availableSkills = [], availableInterests = [], onS
           {requiredSkills.map((row, idx) => (
             <div
               key={idx}
-              className="flex flex-col sm:flex-row items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3"
+              className="flex flex-col sm:flex-row items-center gap-3 rounded-xl border border-zinc-800 bg-[#141518] p-3.5"
             >
               {/* Skill Dropdown */}
               <div className="flex-1 w-full">
-                <label className="block text-[11px] font-semibold text-slate-400 mb-1">Skill</label>
+                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Skill</label>
                 <select
                   value={row.skillId}
                   onChange={(e) => updateSkillRow(idx, 'skillId', e.target.value)}
-                  className="w-full h-9 rounded-lg border border-slate-700 bg-slate-900 px-2.5 text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full h-9 rounded-lg border border-zinc-700 bg-[#121316] px-2.5 text-xs text-zinc-200 focus:outline-none focus:ring-2 focus:ring-rose-500"
                 >
                   {availableSkills.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -214,7 +213,7 @@ export function ProjectForm({ availableSkills = [], availableInterests = [], onS
 
               {/* Min Proficiency */}
               <div className="w-full sm:w-36">
-                <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">
                   Min Proficiency: {row.minProficiency}/5
                 </label>
                 <Slider
@@ -228,11 +227,11 @@ export function ProjectForm({ availableSkills = [], availableInterests = [], onS
 
               {/* Importance Weight */}
               <div className="w-full sm:w-32">
-                <label className="block text-[11px] font-semibold text-slate-400 mb-1">Importance</label>
+                <label className="block text-[11px] font-semibold text-zinc-400 mb-1">Importance</label>
                 <select
                   value={row.weight}
                   onChange={(e) => updateSkillRow(idx, 'weight', parseFloat(e.target.value))}
-                  className="w-full h-9 rounded-lg border border-slate-700 bg-slate-900 px-2 text-xs text-slate-200"
+                  className="w-full h-9 rounded-lg border border-zinc-700 bg-[#121316] px-2 text-xs text-zinc-200"
                 >
                   <option value={0.5}>Low (0.5x)</option>
                   <option value={1.0}>Normal (1.0x)</option>
@@ -249,7 +248,8 @@ export function ProjectForm({ availableSkills = [], availableInterests = [], onS
                     variant="ghost"
                     size="sm"
                     onClick={() => removeSkillRow(idx)}
-                    className="h-8 w-8 p-0 text-slate-400 hover:text-rose-400"
+                    className="h-8 w-8 p-0 border border-zinc-800 text-zinc-400 hover:border-red-500 hover:text-red-400"
+                    title="Remove skill row"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -277,7 +277,7 @@ export function ProjectForm({ availableSkills = [], availableInterests = [], onS
       </Card>
 
       <div className="flex justify-end pt-4">
-        <Button type="submit" size="lg" disabled={isSubmitting} className="gap-2 min-w-[180px]">
+        <Button type="submit" size="lg" variant="default" disabled={isSubmitting} className="gap-2 min-w-[180px] w-full sm:w-auto">
           {isSubmitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />

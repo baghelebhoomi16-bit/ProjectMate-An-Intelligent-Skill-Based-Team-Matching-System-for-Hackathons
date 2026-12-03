@@ -12,10 +12,8 @@ import { Button } from '../components/ui/button.js';
 import { Badge } from '../components/ui/badge.js';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '../components/ui/dialog.js';
 import {
-  Rocket,
   Users,
-  Sparkles,
-  Calendar,
+  Compass,
   Layers,
   History,
   Send,
@@ -23,7 +21,7 @@ import {
   AlertCircle,
   CheckCircle2,
   Clock,
-  Award,
+  Trophy,
 } from 'lucide-react';
 import { formatDate } from '../utils/formatters.js';
 
@@ -121,18 +119,18 @@ export function ProjectDetailPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-4">
-        <Loader2 className="h-10 w-10 animate-spin text-indigo-500" />
-        <p className="text-slate-400 font-medium">Analyzing project requirements and team competency...</p>
+        <Loader2 className="h-10 w-10 animate-spin text-rose-500" />
+        <p className="text-zinc-400 font-medium font-body">Analyzing project requirements and team competency...</p>
       </div>
     );
   }
 
   if (error && !project) {
     return (
-      <div className="max-w-2xl mx-auto p-8 rounded-2xl border border-rose-500/20 bg-rose-500/10 text-center space-y-4">
-        <AlertCircle className="mx-auto h-10 w-10 text-rose-400" />
-        <h2 className="text-xl font-bold text-white">Project Not Available</h2>
-        <p className="text-sm text-slate-300">{error}</p>
+      <div className="max-w-2xl mx-auto p-8 rounded-2xl border border-red-500/30 bg-red-950/20 text-center space-y-4">
+        <AlertCircle className="mx-auto h-10 w-10 text-red-400" />
+        <h2 className="font-heading text-xl font-bold text-white">Project Not Available</h2>
+        <p className="text-sm text-zinc-300 font-body">{error}</p>
         <Link to="/">
           <Button variant="outline" className="mt-4">Back to Dashboard</Button>
         </Link>
@@ -143,9 +141,7 @@ export function ProjectDetailPage() {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Top Banner / Hero */}
-      <div className="p-6 sm:p-8 rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900/90 to-indigo-950/40 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-
+      <div className="p-6 sm:p-8 rounded-3xl border border-zinc-800 bg-gradient-to-br from-[#191a1f] via-[#141518] to-rose-950/25 relative overflow-hidden shadow-2xl">
         <div className="relative z-10 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -156,28 +152,28 @@ export function ProjectDetailPage() {
                 {project.status === 'OPEN' ? 'RECRUITING OPEN' : project.status}
               </Badge>
               {project.eventName && (
-                <Badge variant="outline" className="text-xs text-indigo-300 border-indigo-500/30">
-                  🏆 {project.eventName}
+                <Badge variant="outline" className="text-xs text-[#FCA5A5] border-[#B91C1C] bg-[#2B0707]/40 gap-1.5">
+                  <Trophy className="h-3.5 w-3.5" /> {project.eventName}
                 </Badge>
               )}
             </div>
 
-            <div className="text-xs text-slate-400 flex items-center gap-2">
+            <div className="text-xs text-zinc-400 flex items-center gap-2">
               <Clock className="h-3.5 w-3.5" />
               <span>Created {formatDate(project.createdAt)}</span>
             </div>
           </div>
 
           <div>
-            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">{project.title}</h1>
-            <p className="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
+            <h1 className="font-heading text-2xl sm:text-4xl font-black text-white tracking-tight">{project.title}</h1>
+            <p className="text-zinc-300 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed font-body">
               {project.description}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-zinc-400">
             <span className="flex items-center gap-1.5 font-medium">
-              <Users className="h-4 w-4 text-indigo-400" />
+              <Users className="h-4 w-4 text-rose-400" />
               Team: <strong className="text-white">{project.members?.length || 0}</strong> / {project.maxTeamSize} Max
             </span>
             <span>•</span>
@@ -193,26 +189,26 @@ export function ProjectDetailPage() {
       </div>
 
       {actionNotice && (
-        <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
-          <CheckCircle2 className="h-5 w-5 flex-shrink-0" />
+        <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 text-emerald-300 text-sm">
+          <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-emerald-400" />
           <span>{actionNotice}</span>
         </div>
       )}
 
       {/* Tabs Navigation */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
+      <div className="flex items-center gap-2 border-b border-zinc-800 pb-3 overflow-x-auto">
         <button
           onClick={() => setActiveTab('recommendations')}
-          className={`px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all ${
+          className={`px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all whitespace-nowrap border ${
             activeTab === 'recommendations'
-              ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+              ? 'border-rose-500 bg-rose-950/40 text-rose-300 shadow-md shadow-rose-950/40'
+              : 'border-transparent text-zinc-400 hover:text-white hover:bg-zinc-800/60'
           }`}
         >
-          <Sparkles className="h-4 w-4" />
+          <Compass className="h-4 w-4 text-[#F87171]" />
           Recommendations & Gaps
           {recommendations.length > 0 && (
-            <span className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] bg-indigo-900/60 text-indigo-300 border border-indigo-500/30">
+            <span className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] bg-rose-950/80 text-rose-300 border border-rose-500/40 font-bold">
               {recommendations.length}
             </span>
           )}
@@ -220,28 +216,28 @@ export function ProjectDetailPage() {
 
         <button
           onClick={() => setActiveTab('overview')}
-          className={`px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all ${
+          className={`px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all whitespace-nowrap border ${
             activeTab === 'overview'
-              ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+              ? 'border-rose-500 bg-rose-950/40 text-rose-300 shadow-md shadow-rose-950/40'
+              : 'border-transparent text-zinc-400 hover:text-white hover:bg-zinc-800/60'
           }`}
         >
-          <Users className="h-4 w-4" />
+          <Users className="h-4 w-4 text-rose-400" />
           Team Roster & Stack
         </button>
 
         <button
           onClick={() => setActiveTab('timeline')}
-          className={`px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all ${
+          className={`px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all whitespace-nowrap border ${
             activeTab === 'timeline'
-              ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+              ? 'border-rose-500 bg-rose-950/40 text-rose-300 shadow-md shadow-rose-950/40'
+              : 'border-transparent text-zinc-400 hover:text-white hover:bg-zinc-800/60'
           }`}
         >
-          <History className="h-4 w-4" />
+          <History className="h-4 w-4 text-rose-400" />
           Timeline
           {timeline.length > 0 && (
-            <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300">
+            <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-zinc-800 text-zinc-300 border border-zinc-700">
               {timeline.length}
             </span>
           )}
@@ -258,27 +254,27 @@ export function ProjectDetailPage() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-indigo-400" />
+                <h3 className="font-heading text-lg sm:text-xl font-bold text-[#F5F3EE] flex items-center gap-2">
+                  <Layers className="h-5 w-5 text-[#F87171]" />
                   Smart Match Recommendations
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-zinc-400 font-body">
                   Ranked by our 5-factor compatibility model (Skills, Interests, Availability, Experience, Team Balance).
                 </p>
               </div>
 
               {!isLeader && (
-                <Badge variant="outline" className="text-slate-400 text-xs">
+                <Badge variant="outline" className="text-zinc-400 text-xs">
                   Viewing in Member Mode
                 </Badge>
               )}
             </div>
 
             {recommendations.length === 0 ? (
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-12 text-center space-y-3">
-                <Users className="mx-auto h-10 w-10 text-slate-600" />
-                <h4 className="text-base font-bold text-slate-300">No Candidates Found</h4>
-                <p className="text-xs text-slate-500 max-w-md mx-auto">
+              <div className="rounded-2xl border border-zinc-800 bg-[#16171b]/60 p-12 text-center space-y-3">
+                <Users className="mx-auto h-10 w-10 text-zinc-600" />
+                <h4 className="font-heading text-base font-bold text-zinc-300">No Candidates Found</h4>
+                <p className="text-xs text-zinc-500 max-w-md mx-auto font-body">
                   {isLeader
                     ? 'No eligible candidates currently match the minimum criteria. Try adjusting requirement proficiencies or use Manual Search.'
                     : 'Only project leaders can generate and review candidate recommendations.'}
@@ -325,10 +321,10 @@ export function ProjectDetailPage() {
             />
 
             {/* Required Skills Table */}
-            <Card className="border-slate-800 bg-slate-900/60">
+            <Card className="border-zinc-800 bg-[#16171b]/90 shadow-xl">
               <CardHeader>
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Layers className="h-5 w-5 text-indigo-400" />
+                  <Layers className="h-5 w-5 text-rose-400" />
                   Required Competencies & Weights
                 </CardTitle>
               </CardHeader>
@@ -337,18 +333,18 @@ export function ProjectDetailPage() {
                   {project.requiredSkills?.map((req) => (
                     <div
                       key={req.skillId}
-                      className="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 text-sm"
+                      className="flex items-center justify-between p-3 rounded-xl bg-[#121316] border border-zinc-800/80 text-sm"
                     >
                       <div className="flex items-center gap-2.5">
                         <span className="font-semibold text-white">{req.skill?.name || req.name}</span>
-                        <Badge variant="outline" className="text-[10px] text-slate-400">
+                        <Badge variant="outline" className="text-[10px] text-zinc-400">
                           {req.skill?.category || req.category}
                         </Badge>
                       </div>
 
                       <div className="flex items-center gap-4 text-xs">
-                        <span className="text-slate-400">
-                          Min Level: <strong className="text-indigo-400 font-bold">{req.minProficiency}/5</strong>
+                        <span className="text-zinc-400">
+                          Min Level: <strong className="text-rose-400 font-bold">{req.minProficiency}/5</strong>
                         </span>
                         <Badge variant="secondary" className="text-[10px]">
                           Weight: {req.weight}x
@@ -363,34 +359,34 @@ export function ProjectDetailPage() {
 
           <div className="space-y-6">
             {/* Domains / Tags */}
-            <Card className="border-slate-800 bg-slate-900/60">
+            <Card className="border-zinc-800 bg-[#16171b]/90 shadow-xl">
               <CardHeader>
-                <CardTitle className="text-sm font-bold text-slate-300">Project Domains</CardTitle>
+                <CardTitle className="text-sm font-bold text-zinc-300">Project Domains</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-wrap gap-2">
                 {project.domains?.map((d) => (
-                  <Badge key={d.interestId} variant="outline" className="text-xs text-indigo-300 border-indigo-500/30">
+                  <Badge key={d.interestId} variant="outline" className="text-xs text-rose-300 border-rose-500/40 bg-rose-950/20">
                     🏷️ {d.interest?.name || d.name}
                   </Badge>
                 ))}
                 {(!project.domains || project.domains.length === 0) && (
-                  <span className="text-xs text-slate-500">No specific domains specified</span>
+                  <span className="text-xs text-zinc-500">No specific domains specified</span>
                 )}
               </CardContent>
             </Card>
 
             {/* Quick Actions */}
-            <Card className="border-slate-800 bg-slate-900/60">
+            <Card className="border-zinc-800 bg-[#16171b]/90 shadow-xl">
               <CardHeader>
-                <CardTitle className="text-sm font-bold text-slate-300">Team Actions</CardTitle>
+                <CardTitle className="text-sm font-bold text-zinc-300">Team Actions</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2.5">
-                <Link to="/search" className="w-full">
+                <Link to="/search" className="block w-full">
                   <Button variant="outline" size="sm" className="w-full justify-start text-xs">
                     🔍 Search More Candidates
                   </Button>
                 </Link>
-                <Link to="/inbox" className="w-full">
+                <Link to="/inbox" className="block w-full">
                   <Button variant="outline" size="sm" className="w-full justify-start text-xs">
                     📬 View Pending Invitations
                   </Button>
@@ -413,7 +409,7 @@ export function ProjectDetailPage() {
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Send className="h-5 w-5 text-indigo-400" />
+              <Send className="h-5 w-5 text-rose-400" />
               Connect with {connectCandidate?.name}
             </DialogTitle>
             <DialogDescription>
@@ -421,9 +417,9 @@ export function ProjectDetailPage() {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-4 py-2">
+          <div className="space-y-4 py-2 font-body">
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-zinc-300 block mb-1.5">
                 Personalized Message (Optional)
               </label>
               <textarea
@@ -431,10 +427,10 @@ export function ProjectDetailPage() {
                 onChange={(e) => setConnectMessage(e.target.value)}
                 maxLength={500}
                 rows={4}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                className="w-full rounded-xl border border-zinc-700 bg-[#121316] p-3 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-rose-500"
                 placeholder="Explain why they would be a great fit for your team..."
               />
-              <div className="text-right text-[10px] text-slate-500 mt-1">
+              <div className="text-right text-[10px] text-zinc-500 mt-1">
                 {connectMessage.length}/500 chars
               </div>
             </div>

@@ -69,14 +69,14 @@ export function InboxPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-300">
-      <div className="border-b border-slate-800 pb-6">
+      <div className="border-b border-zinc-800 pb-6">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          <div className="p-2.5 rounded-xl bg-rose-950/40 text-rose-400 border border-rose-500/30">
             <Inbox className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Connection Inbox</h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <h1 className="font-heading text-2xl sm:text-3xl font-black text-white tracking-tight">Connection Inbox</h1>
+            <p className="text-sm text-zinc-400 mt-1 font-body">
               Review team invitations and sent requests. Accepting unlocks a private real-time collaboration channel.
             </p>
           </div>
@@ -84,50 +84,50 @@ export function InboxPage() {
       </div>
 
       {notice && (
-        <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
-          <CheckCircle2 className="h-5 w-5 flex-shrink-0" />
+        <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 text-emerald-300 text-sm">
+          <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-emerald-400" />
           <span>{notice}</span>
         </div>
       )}
 
       {error && (
-        <div className="flex items-center gap-3 p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm">
-          <AlertCircle className="h-5 w-5 flex-shrink-0" />
+        <div className="flex items-center gap-3 p-4 rounded-xl bg-red-950/30 border border-red-500/40 text-red-300 text-sm">
+          <AlertCircle className="h-5 w-5 flex-shrink-0 text-red-400" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
+      <div className="flex items-center gap-2 border-b border-zinc-800 pb-3 overflow-x-auto">
         <button
           onClick={() => setActiveBox('incoming')}
-          className={`px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all ${
+          className={`px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all whitespace-nowrap border ${
             activeBox === 'incoming'
-              ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+              ? 'border-rose-500 bg-rose-950/40 text-rose-300 shadow-md shadow-rose-950/40'
+              : 'border-transparent text-zinc-400 hover:text-white hover:bg-zinc-800/60'
           }`}
         >
-          <Inbox className="h-4 w-4" />
+          <Inbox className="h-4 w-4 text-rose-400" />
           Incoming Invitations
         </button>
 
         <button
           onClick={() => setActiveBox('outgoing')}
-          className={`px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all ${
+          className={`px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all whitespace-nowrap border ${
             activeBox === 'outgoing'
-              ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-              : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+              ? 'border-rose-500 bg-rose-950/40 text-rose-300 shadow-md shadow-rose-950/40'
+              : 'border-transparent text-zinc-400 hover:text-white hover:bg-zinc-800/60'
           }`}
         >
-          <Send className="h-4 w-4" />
+          <Send className="h-4 w-4 text-rose-400" />
           Sent Invitations
         </button>
       </div>
 
       {loading ? (
         <div className="flex flex-col items-center justify-center min-h-[30vh] space-y-3">
-          <Loader2 className="h-8 w-8 animate-spin text-indigo-500" />
-          <p className="text-xs text-slate-400 font-medium">Fetching connection requests...</p>
+          <Loader2 className="h-8 w-8 animate-spin text-rose-500" />
+          <p className="text-xs text-zinc-400 font-medium font-body">Fetching connection requests...</p>
         </div>
       ) : (
         <RequestList

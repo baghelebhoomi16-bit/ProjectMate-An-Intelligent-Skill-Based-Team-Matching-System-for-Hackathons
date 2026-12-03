@@ -8,7 +8,7 @@ import { SearchFilters } from '../components/matching/SearchFilters.jsx';
 import { CandidateCard } from '../components/matching/CandidateCard.jsx';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '../components/ui/dialog.js';
 import { Button } from '../components/ui/button.js';
-import { Search, Users, Sparkles, Loader2, AlertCircle, CheckCircle2, Send } from 'lucide-react';
+import { Search, Users, Loader2, AlertCircle, CheckCircle2, Send } from 'lucide-react';
 
 const INITIAL_FILTERS = {
   q: '',
@@ -104,14 +104,14 @@ export function SearchPage() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
-      <div className="border-b border-slate-800 pb-6">
+      <div className="border-b border-zinc-800 pb-6">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          <div className="p-2.5 rounded-xl bg-rose-950/40 text-rose-400 border border-rose-500/30">
             <Search className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Manual Candidate Search</h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <h1 className="font-heading text-2xl sm:text-3xl font-black text-white tracking-tight">Manual Candidate Search</h1>
+            <p className="text-sm text-zinc-400 mt-1 font-body">
               Search the full network by skill proficiencies, category clusters, domain interests, and availability.
             </p>
           </div>
@@ -119,15 +119,15 @@ export function SearchPage() {
       </div>
 
       {notice && (
-        <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
-          <CheckCircle2 className="h-5 w-5 flex-shrink-0" />
+        <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 text-emerald-300 text-sm">
+          <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-emerald-400" />
           <span>{notice}</span>
         </div>
       )}
 
       {error && (
-        <div className="flex items-center gap-3 p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm">
-          <AlertCircle className="h-5 w-5 flex-shrink-0" />
+        <div className="flex items-center gap-3 p-4 rounded-xl bg-red-950/30 border border-red-500/40 text-red-300 text-sm">
+          <AlertCircle className="h-5 w-5 flex-shrink-0 text-red-400" />
           <span>{error}</span>
         </div>
       )}
@@ -141,20 +141,20 @@ export function SearchPage() {
 
       {/* Results Section */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between text-xs text-slate-400 px-1">
+        <div className="flex items-center justify-between text-xs text-zinc-400 px-1">
           <span>Found {results.length} eligible candidates</span>
           {loading && (
-            <span className="flex items-center gap-1.5 text-indigo-400">
+            <span className="flex items-center gap-1.5 text-rose-400 font-semibold">
               <Loader2 className="h-3.5 w-3.5 animate-spin" /> Searching...
             </span>
           )}
         </div>
 
         {results.length === 0 && !loading ? (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-12 text-center space-y-3">
-            <Users className="mx-auto h-10 w-10 text-slate-600" />
-            <h4 className="text-base font-bold text-slate-300">No Members Found</h4>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto">
+          <div className="rounded-2xl border border-zinc-800 bg-[#16171b]/60 p-12 text-center space-y-3">
+            <Users className="mx-auto h-10 w-10 text-zinc-600" />
+            <h4 className="font-heading text-base font-bold text-zinc-300">No Members Found</h4>
+            <p className="text-xs text-zinc-500 max-w-sm mx-auto font-body">
               Try loosening your filters or searching with different keywords.
             </p>
           </div>
@@ -166,7 +166,7 @@ export function SearchPage() {
                 <CandidateCard
                   key={candidate.id}
                   candidate={candidate}
-                  score={0} // manual search shows profile with connect capability
+                  score={0}
                   onConnect={ledProjects.length > 0 ? handleOpenConnect : null}
                   requestStatus={isSent ? 'PENDING' : null}
                 />
@@ -181,7 +181,7 @@ export function SearchPage() {
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Send className="h-5 w-5 text-indigo-400" />
+              <Send className="h-5 w-5 text-rose-400" />
               Invite {connectCandidate?.name} to Your Project
             </DialogTitle>
             <DialogDescription>
@@ -189,15 +189,15 @@ export function SearchPage() {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-4 py-2">
+          <div className="space-y-4 py-2 font-body">
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-zinc-300 block mb-1.5">
                 Target Project
               </label>
               <select
                 value={selectedProjectId}
                 onChange={(e) => setSelectedProjectId(e.target.value)}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                className="w-full rounded-xl border border-zinc-700 bg-[#121316] p-2.5 text-sm text-zinc-200 focus:outline-none focus:ring-2 focus:ring-rose-500"
               >
                 {ledProjects.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -208,7 +208,7 @@ export function SearchPage() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-zinc-300 block mb-1.5">
                 Personalized Message (Optional)
               </label>
               <textarea
@@ -216,7 +216,7 @@ export function SearchPage() {
                 onChange={(e) => setConnectMessage(e.target.value)}
                 maxLength={500}
                 rows={3}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                className="w-full rounded-xl border border-zinc-700 bg-[#121316] p-3 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-rose-500"
               />
             </div>
           </div>
